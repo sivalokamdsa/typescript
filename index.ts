@@ -1,5 +1,5 @@
 type Pizza = {
-  id?: number;
+  id: number;
   name: string;
   price: number;
 };
@@ -23,8 +23,10 @@ const menu: Pizza[] = [
 
 const orderQueue: Order[] = [];
 
-const addNewPizza = (pizza: Pizza): void => {
-  menu.push({ ...pizza, id: nextPizzaId++ });
+const addNewPizza = (pizza: Omit<Pizza, "id">): Pizza => {
+  const newPizza: Pizza = { id: nextPizzaId++, ...pizza };
+  menu.push(newPizza);
+  return newPizza;
 };
 
 const placeOrder = (pizzaName: string): Order => {
@@ -80,3 +82,26 @@ export const getPizzaDetails = (
 
 getPizzaDetails("Margherita");
 getPizzaDetails(2);
+
+function addToArray<T>(array: T[], item: T): T[] {
+  array.push(item);
+  return array;
+}
+
+addToArray<Pizza>(menu, {
+  id: nextPizzaId++,
+  name: "adding from generic array",
+  price: 20,
+});
+addToArray<Order>(orderQueue, {
+  id: nextOrderId++,
+  pizza: menu[2],
+  status: "completed",
+});
+
+console.log("Menu++++++++++++++++++++++++++++++++++++++++");
+console.log(menu);
+
+console.log("orderQueue++++++++++++++++++++++++++++++++++++++++");
+
+console.log(orderQueue);
